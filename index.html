@@ -1,0 +1,43 @@
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+    <script>
+        function calculateResult() {
+            var m1 = parseFloat(document.getElementById("subject1").value);
+            var m2 = parseFloat(document.getElementById("subject2").value);
+            var m3 = parseFloat(document.getElementById("subject3").value);
+            var m4 = parseFloat(document.getElementById("subject4").value);
+            var m5 = parseFloat(document.getElementById("subject5").value);
+            if (isNaN(m1) || isNaN(m2) || isNaN(m3) || isNaN(m4) || isNaN(m5)) {
+                alert("Please enter valid marks for all subjects.");
+                return;
+            }
+            var total = m1 + m2 + m3 + m4 + m5;
+            var average = total / 5;
+            var grade;
+            if (average >= 90)
+                grade = "A";
+            else if (average >= 75)
+                grade = "B";
+            else if (average >= 50)
+                grade = "C";
+            else
+                grade = "Fail";
+            document.getElementById("result").innerHTML =
+                "Total Marks: " + total + "<br>" +
+                "Average Marks: " + average.toFixed(2) + "<br>" +
+                "Grade: " + grade;
+        }
+    </script>
+</head>
+<body>
+    <h2>Student Grade Calculator</h2>
+    Subject 1: <input type="number" id="subject1"><br><br>
+    Subject 2: <input type="number" id="subject2"><br><br>
+    Subject 3: <input type="number" id="subject3"><br><br>
+    Subject 4: <input type="number" id="subject4"><br><br>
+    Subject 5: <input type="number" id="subject5"><br><br>
+    <button onclick="calculateResult()">Calculate</button>
+    <h3 id="result"></h3>
+</body>
+</html>
